@@ -419,13 +419,31 @@ Notes:
     question_terms = {
         word
         for word in re.findall(r"[A-Za-z0-9]+", question.lower())
-        if len(word) > 2 and word not in {"what", "when", "where", "which", "should", "could", "would", "about", "from", "this", "that", "does"}
+        if len(word) > 2
+        and word
+        not in {
+            "about",
+            "could",
+            "does",
+            "from",
+            "how",
+            "should",
+            "that",
+            "this",
+            "what",
+            "when",
+            "where",
+            "which",
+            "who",
+            "why",
+            "would",
+        }
     }
     supporting_sentences: list[str] = []
     for note in matched_notes:
         for sentence in split_sentences(note["content"]):
-            lowered = sentence.lower()
-            if not question_terms or any(term in lowered for term in question_terms):
+            sentence_terms = set(re.findall(r"[A-Za-z0-9]+", sentence.lower()))
+            if not question_terms or any(term in sentence_terms for term in question_terms):
                 supporting_sentences.append(sentence)
             if len(supporting_sentences) >= 3:
                 break

@@ -10,6 +10,34 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / "data"
 DB_PATH = DATA_DIR / "dan.db"
 
+SEARCH_STOP_WORDS = {
+    "a",
+    "an",
+    "and",
+    "are",
+    "about",
+    "could",
+    "does",
+    "for",
+    "from",
+    "how",
+    "is",
+    "of",
+    "should",
+    "that",
+    "the",
+    "this",
+    "to",
+    "was",
+    "what",
+    "when",
+    "where",
+    "which",
+    "who",
+    "why",
+    "would",
+}
+
 
 def get_connection() -> sqlite3.Connection:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -376,11 +404,17 @@ def search_notes_for_answer(question: str, limit: int = 5) -> list[dict[str, Any
     results = list_notes(query)
     if results:
         return results[:limit]
-    words = [word for word in re.findall(r"[A-Za-z0-9]+", query.lower()) if len(word) > 2]
+    words = [
+        word
+        for word in re.findall(r"[A-Za-z0-9]+", query.lower())
+        if len(word) > 2 and word not in SEARCH_STOP_WORDS
+    ]
+    if not words:
+        return []
     scored: list[tuple[int, dict[str, Any]]] = []
     for note in list_notes():
-        haystack = f"{note['title']} {note['content']}".lower()
-        score = sum(1 for word in words if word in haystack)
+        haystack_words = set(re.findall(r"[A-Za-z0-9]+", f"{note['title']} {note['content']}".lower()))
+        score = sum(1 for word in words if word in haystack_words)
         if score:
             scored.append((score, note))
     return [note for _, note in sorted(scored, key=lambda item: item[0], reverse=True)[:limit]]

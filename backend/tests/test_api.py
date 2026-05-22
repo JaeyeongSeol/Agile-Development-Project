@@ -87,6 +87,24 @@ def test_ai_action_selector_registry_and_run() -> None:
     assert invalid_response.status_code == 400
 
 
+def test_ask_dan_does_not_match_question_words_inside_unrelated_notes() -> None:
+    client.post("/api/system/clear-mind")
+    client.post(
+        "/api/notes",
+        json={
+            "title": "Cybersecurity checklist",
+            "content": "A student project should not share one admin account across the whole team.",
+        },
+    )
+
+    response = client.post("/api/ai/ask", json={"question": "who is obama"})
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["matches"] == []
+    assert "Add or import notes first" in body["answer"]
+
+
 def test_clear_mind_removes_notes_and_tasks() -> None:
     client.post("/api/system/clear-mind")
     client.post("/api/notes", json={"title": "Temporary", "content": "Temporary note"})
