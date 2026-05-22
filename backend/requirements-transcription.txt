@@ -1,0 +1,4 @@
+# Optional local speech-to-text support for /api/uploads/audio.
+# Install this only on demo/development machines that need real audio transcription:
+# python -m pip install -r requirements-transcription.txt
+faster-whisper

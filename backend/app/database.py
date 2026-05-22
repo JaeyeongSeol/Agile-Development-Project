@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from pathlib import Path
 from typing import Any
@@ -375,11 +376,11 @@ def search_notes_for_answer(question: str, limit: int = 5) -> list[dict[str, Any
     results = list_notes(query)
     if results:
         return results[:limit]
-    words = [word for word in query.split() if len(word) > 2]
+    words = [word for word in re.findall(r"[A-Za-z0-9]+", query.lower()) if len(word) > 2]
     scored: list[tuple[int, dict[str, Any]]] = []
     for note in list_notes():
         haystack = f"{note['title']} {note['content']}".lower()
-        score = sum(1 for word in words if word.lower() in haystack)
+        score = sum(1 for word in words if word in haystack)
         if score:
             scored.append((score, note))
     return [note for _, note in sorted(scored, key=lambda item: item[0], reverse=True)[:limit]]

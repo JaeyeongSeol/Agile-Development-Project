@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -8,7 +9,8 @@ def transcribe_audio(file_path: Path) -> dict[str, Any]:
     try:
         from faster_whisper import WhisperModel  # type: ignore
 
-        model = WhisperModel("base", device="cpu", compute_type="int8")
+        model_name = os.getenv("DAN_WHISPER_MODEL", "tiny.en")
+        model = WhisperModel(model_name, device="cpu", compute_type="int8")
         segments, info = model.transcribe(str(file_path), beam_size=1)
         text = " ".join(segment.text.strip() for segment in segments if segment.text.strip())
         return {

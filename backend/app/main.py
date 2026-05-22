@@ -415,7 +415,7 @@ async def upload_audio(
     result = transcribe_audio(target)
     upload = database.create_upload(safe_name, "audio", "", result["text"])
     note = None
-    if create_note:
+    if create_note and result.get("mode") != "mock":
         note = database.create_note(title, result["text"], "audio")
         database.create_transcript(
             result["text"],

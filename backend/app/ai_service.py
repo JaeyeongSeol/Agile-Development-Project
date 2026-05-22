@@ -384,6 +384,14 @@ Note:
 
 
 def ask_notes(question: str, matched_notes: list[dict[str, Any]]) -> dict[str, Any]:
+    usable_notes = [
+        note
+        for note in matched_notes
+        if "local transcription is not installed yet" not in note.get("content", "").lower()
+    ]
+    if usable_notes:
+        matched_notes = usable_notes
+
     context = "\n\n".join(
         f"Title: {note['title']}\nContent: {note['content'][:1500]}"
         for note in matched_notes
@@ -408,8 +416,26 @@ Notes:
 
     if not matched_notes:
         return {"mode": "mock", "answer": "I could not find matching notes yet. Add or import notes first."}
+    question_terms = {
+        word
+        for word in re.findall(r"[A-Za-z0-9]+", question.lower())
+        if len(word) > 2 and word not in {"what", "when", "where", "which", "should", "could", "would", "about", "from", "this", "that", "does"}
+    }
+    supporting_sentences: list[str] = []
+    for note in matched_notes:
+        for sentence in split_sentences(note["content"]):
+            lowered = sentence.lower()
+            if not question_terms or any(term in lowered for term in question_terms):
+                supporting_sentences.append(sentence)
+            if len(supporting_sentences) >= 3:
+                break
+        if len(supporting_sentences) >= 3:
+            break
+    if not supporting_sentences:
+        supporting_sentences = [split_sentences(note["content"])[0] for note in matched_notes if split_sentences(note["content"])]
+    answer = " ".join(supporting_sentences[:3]).strip()
     note_titles = ", ".join(note["title"] for note in matched_notes[:3])
     return {
         "mode": "mock",
-        "answer": f"I found related notes: {note_titles}. The best next step is to open those notes and review the highlighted content.",
+        "answer": f"From {note_titles}: {answer or 'I found matching notes, but they do not contain enough detail to answer clearly.'}",
     }
