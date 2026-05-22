@@ -1,0 +1,224 @@
+Urban Gardening Demo Note
+Small-space food growing, soil, water, sunlight, compost, and planning
+
+Purpose
+
+This file is a random-subject demo note about urban gardening. It can be imported into DAN to show that the app works on practical non-technical material. The note includes concepts, planning steps, tasks, and questions that DAN can summarize or turn into a checklist.
+
+Urban gardening is the practice of growing plants in cities or small spaces. It can happen on balconies, patios, rooftops, windowsills, shared community gardens, school courtyards, or small backyards. The goal might be food, beauty, mental health, climate awareness, or community building.
+
+Core Idea
+
+Urban gardening is about matching the plant to the space. A gardener needs to understand sunlight, containers, soil, water, drainage, temperature, and maintenance time. A small garden can succeed when it is planned around real conditions instead of wishful thinking.
+
+Why Urban Gardening Matters
+
+Urban gardening can help people reconnect with food systems. It can reduce stress, support pollinators, teach patience, and make a small space feel alive. It will not replace large-scale farming for most people, but it can improve daily life and teach useful environmental habits.
+
+Basic Growing Requirements
+
+Plants need:
+
+- Light
+- Water
+- Air
+- Nutrients
+- Space for roots
+- Suitable temperature
+- Protection from extreme conditions
+
+Light
+
+Sunlight is one of the biggest limits in city gardening. Before choosing plants, observe the space for a full day.
+
+Full sun means about 6 or more hours of direct sunlight each day. Tomatoes, peppers, cucumbers, basil, rosemary, strawberries, and many flowers prefer full sun.
+
+Partial sun or partial shade means about 3 to 6 hours of direct sunlight. Lettuce, parsley, cilantro, mint, spinach, chard, and some flowers can handle this.
+
+Shade means less than 3 hours of direct sun. Shade gardens can still grow some herbs and leafy greens, but fruiting plants usually struggle.
+
+Water
+
+Containers dry out faster than garden beds. A balcony garden may need watering every day in hot weather. Overwatering can also damage plants because roots need oxygen. Good drainage is essential.
+
+Watering habits:
+
+- Check soil moisture with a finger before watering.
+- Water deeply instead of only wetting the surface.
+- Water the soil, not only the leaves.
+- Water early in the day when possible.
+- Use mulch to reduce evaporation.
+- Make sure containers have drainage holes.
+
+Soil
+
+Container gardens should use potting mix, not heavy outdoor soil. Potting mix is lighter and drains better. Outdoor soil can compact in pots and suffocate roots.
+
+Good soil qualities:
+
+- Holds some moisture.
+- Drains extra water.
+- Contains organic matter.
+- Allows air around roots.
+- Supports beneficial microbes.
+
+Compost can improve soil, but too much unfinished compost may harm plants. Fertilizer may be needed because nutrients wash out of containers over time.
+
+Containers
+
+Containers should match plant root depth. A tiny pot may work for herbs, but tomatoes need a much larger container.
+
+Container ideas:
+
+- Balcony planters
+- Fabric grow bags
+- Five-gallon buckets with drainage holes
+- Window boxes
+- Reused food-safe containers
+- Raised beds
+- Vertical planters
+
+Avoid containers that held toxic chemicals. If using recycled containers, clean them and confirm they are safe for growing food.
+
+Easy Beginner Plants
+
+Good beginner choices:
+
+- Lettuce
+- Spinach
+- Green onions
+- Radishes
+- Mint
+- Basil
+- Parsley
+- Chives
+- Cherry tomatoes
+- Marigolds
+- Nasturtiums
+
+Mint is easy but can spread aggressively, so it is best grown in its own pot.
+
+Harder beginner choices:
+
+- Large tomatoes in small pots
+- Corn on a balcony
+- Melons in tiny containers
+- Plants needing very specific temperature
+- Anything that requires daily care if the gardener travels often
+
+Pollinators
+
+Pollinators include bees, butterflies, flies, beetles, and other insects that move pollen between flowers. Many fruits need pollination. Flowers can help attract pollinators to an urban garden.
+
+Pollinator-friendly habits:
+
+- Grow flowers with different bloom times.
+- Avoid unnecessary pesticides.
+- Include native plants when possible.
+- Provide shallow water safely.
+- Leave some natural habitat if space allows.
+
+Pests And Problems
+
+Common urban garden problems:
+
+- Aphids
+- Fungus gnats
+- Powdery mildew
+- Overwatering
+- Underwatering
+- Sunburned leaves
+- Nutrient deficiency
+- Containers that are too small
+- Wind damage on balconies
+
+A good gardener observes first, then acts. Not every insect is harmful. Some insects are beneficial. Overreacting with pesticides can damage the garden ecosystem.
+
+Composting
+
+Composting turns organic waste into soil-supporting material. In a city, composting may happen through a municipal green bin, worm bin, small tumbler, or community garden system.
+
+Compost ingredients:
+
+- Greens: fruit scraps, vegetable scraps, coffee grounds, fresh plant material.
+- Browns: dry leaves, shredded paper, cardboard, straw.
+
+Avoid composting meat, dairy, oily food, and pet waste in a simple home compost system.
+
+Planning A Small Garden
+
+Planning steps:
+
+1. Measure the space.
+2. Observe sunlight.
+3. Check wind exposure.
+4. Decide how much time is available for care.
+5. Choose containers.
+6. Choose plants that match the light.
+7. Buy potting mix.
+8. Plan watering.
+9. Label plants.
+10. Track what works and what fails.
+
+Example Balcony Plan
+
+Space: small balcony with 5 hours of afternoon sun.
+
+Possible layout:
+
+- One large grow bag with cherry tomato.
+- One medium pot with basil.
+- One long planter with lettuce.
+- One small pot with chives.
+- One flower pot with marigolds.
+
+Care plan:
+
+- Check water every morning.
+- Fertilize lightly every few weeks.
+- Prune yellow leaves.
+- Tie tomato stems to support.
+- Take a weekly photo to track growth.
+
+Environmental Benefits
+
+Urban gardens can reduce heat, support insects, improve local biodiversity, and help people understand seasonal cycles. A single balcony garden is small, but many small gardens can make neighborhoods more livable.
+
+Demo Actions DAN Could Extract
+
+- Observe sunlight on the balcony for one full day.
+- Choose three beginner plants for the first garden.
+- Buy containers with drainage holes.
+- Buy potting mix instead of using compact outdoor soil.
+- Create a watering schedule.
+- Label each plant after planting.
+- Add flowers for pollinators.
+- Take weekly photos to track plant growth.
+- Research whether the building allows balcony planters.
+- Start with herbs and greens before attempting large fruiting plants.
+
+Questions DAN Should Be Able To Answer
+
+What is urban gardening?
+
+Urban gardening is growing plants in city spaces such as balconies, patios, rooftops, windowsills, community gardens, and small yards.
+
+What should a beginner check first?
+
+A beginner should check sunlight, available space, water access, wind, and how much time they can spend on maintenance.
+
+Why is drainage important?
+
+Drainage prevents roots from sitting in too much water. Roots need oxygen, and waterlogged soil can cause root rot.
+
+What plants are easiest for beginners?
+
+Lettuce, spinach, green onions, radishes, mint, basil, parsley, chives, cherry tomatoes, marigolds, and nasturtiums are beginner-friendly.
+
+Why should container gardens use potting mix?
+
+Potting mix is lighter, drains better, and supports roots better in containers than heavy outdoor soil.
+
+Final Summary
+
+Urban gardening works best when the gardener starts small, observes the space, and chooses plants that match real conditions. A successful garden does not need to be large. It needs the right light, containers, soil, water, and routine. The best first garden is simple enough to maintain and interesting enough to keep the gardener engaged.

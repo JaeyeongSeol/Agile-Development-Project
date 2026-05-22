@@ -1,0 +1,147 @@
+DAN Project Study Note
+Digital Offline Assistant for Notes
+
+Overview
+
+DAN is a local-first note and task assistant. The main idea is that a user can capture rough information, turn it into cleaner notes, ask AI for help, review AI suggestions, and decide which suggestions should become real tasks. The app is built as a school project, but it follows the same basic structure as many real full-stack web apps.
+
+The project has three major parts:
+
+1. A React frontend that the user sees in the browser.
+2. A FastAPI backend that receives requests and coordinates app logic.
+3. A SQLite database that stores notes, tasks, uploads, transcripts, and AI suggestions locally.
+
+Frontend
+
+The frontend is inside frontend/DAN-react. It is a React app built with Vite. The frontend runs at http://127.0.0.1:5173 during development.
+
+The frontend is responsible for the user experience. It shows the dashboard, note editor, task list, AI review area, upload tools, and Ask DAN panel. When the user clicks buttons, the frontend sends HTTP requests to the backend.
+
+Important frontend jobs:
+
+- Display notes and tasks in a clean interface.
+- Let the user create, edit, and delete notes.
+- Let the user run AI actions on a note.
+- Show generated summaries, bullet points, study notes, and task suggestions.
+- Let the user approve or dismiss AI-generated task suggestions.
+- Let the user upload files, paste text, or record audio.
+- Show errors and loading states when the backend is offline or busy.
+
+The frontend does not directly store the main app data. It asks the backend for data and updates the screen based on the backend response.
+
+Backend
+
+The backend is inside backend/app. It uses FastAPI and runs at http://127.0.0.1:8000. The backend API docs are available at http://127.0.0.1:8000/docs.
+
+The backend is responsible for application logic. It receives requests from the frontend, validates input, talks to the database, calls AI helper functions, and returns JSON responses.
+
+Important backend files:
+
+- main.py defines the API routes.
+- database.py creates tables and handles SQLite data access.
+- ai_service.py contains AI actions, Ollama calls, prompt logic, and mock fallback behavior.
+- transcription_service.py handles audio transcription or returns a safe fallback transcript.
+
+Important backend routes:
+
+- GET /health checks whether the backend is alive.
+- GET /api/notes lists notes.
+- POST /api/notes creates a note.
+- PUT /api/notes/{note_id} updates a note.
+- DELETE /api/notes/{note_id} deletes a note.
+- GET /api/tasks lists tasks.
+- POST /api/tasks creates a task.
+- PUT /api/tasks/{task_id} updates a task.
+- DELETE /api/tasks/{task_id} deletes a task.
+- GET /api/ai/actions lists available AI actions.
+- POST /api/ai/actions/run runs a selected AI action.
+- POST /api/ai/suggestions/{suggestion_id}/approve turns a task suggestion into a real task.
+- POST /api/uploads/file imports a readable file into DAN context.
+- POST /api/uploads/audio imports audio and creates a transcript.
+- POST /api/system/clear-mind clears all local demo data.
+
+Database
+
+DAN uses SQLite for local storage. SQLite is a good fit for this project because it does not require a separate database server. The database file is created automatically under backend/data.
+
+The database stores:
+
+- Notes written or imported by the user.
+- Tasks created by the user or approved from AI suggestions.
+- AI suggestions generated from note content.
+- Upload records for text, files, and audio.
+- Transcripts created from uploaded or recorded audio.
+
+The backend uses parameterized queries so user input is handled more safely than raw string-built SQL.
+
+AI Workflow
+
+DAN can use Ollama and Gemma for local AI. If Ollama is unavailable, the backend uses deterministic mock output. This is important for presentations because the app can still demonstrate the complete workflow even if the local model is slow or unavailable.
+
+The AI workflow is:
+
+1. The user creates or imports a note.
+2. The note is saved in SQLite.
+3. The user chooses one or more AI actions.
+4. The frontend asks the backend to run those actions.
+5. The backend sends the note text to ai_service.py.
+6. ai_service.py tries Ollama first, unless mock mode is enabled.
+7. If Ollama fails, mock fallback output is generated.
+8. Results are saved as AI suggestions.
+9. The user reviews the suggestions.
+10. Only approved task suggestions become real tasks.
+
+This design matters because AI should suggest work, not automatically control the user's task list.
+
+How To Run The Project
+
+Backend commands:
+
+cd backend
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt -r requirements-dev.txt
+.\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+Frontend commands:
+
+cd frontend\DAN-react
+npm install
+npm run dev -- --host 127.0.0.1 --port 5173
+
+Testing
+
+The backend test suite uses pytest. It checks the health endpoint, note and task flow, AI suggestion flow, file upload flow, and AI action selector registry.
+
+The frontend production build is tested with npm run build. This checks whether the React app can compile successfully.
+
+GitHub Actions should run backend tests and frontend build checks when code is pushed or when a pull request is opened.
+
+Demo Script
+
+For a clean class demo:
+
+1. Open the frontend at http://127.0.0.1:5173.
+2. Click Clear Mind to remove old demo data.
+3. Create or upload a note.
+4. Run several AI actions such as Summarize, Bullet points, Study notes, and Extract tasks.
+5. Open the review panel and inspect the AI suggestions.
+6. Approve one generated task.
+7. Open the Tasks view and show that the approved task was saved.
+8. Use Ask DAN to ask a question about the uploaded note.
+9. Explain that DAN is local-first and can fall back to mock AI behavior if Ollama is unavailable.
+
+Possible Action Items For The Team
+
+- Review the README before hand-in and make sure setup steps are clear.
+- Run backend tests before the final presentation.
+- Run the frontend build before the final presentation.
+- Practice the demo flow using Clear Mind at the start.
+- Confirm each teammate knows which part they will explain.
+- Check GitHub Actions and make sure the latest main branch is green.
+- Prepare a backup note file in case live typing takes too long.
+- Keep Ollama optional so the demo still works if the model is slow.
+
+Summary
+
+DAN is a full-stack local productivity prototype. The frontend gives the user a workspace, the backend controls the application logic, SQLite stores local data, and the AI service turns messy notes into useful summaries, study material, and possible tasks. The most important product rule is that AI suggestions are reviewed by the user before they become real tasks.

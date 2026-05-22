@@ -1,0 +1,197 @@
+DAN Frontend Demo Note
+React user experience, capture flow, and AI workflow
+
+Purpose
+
+This file is a realistic frontend-focused demo note for DAN. It is written as if a teammate is preparing to explain the user interface during a professor presentation. It has enough detail for DAN to summarize, turn into study notes, extract tasks, and answer questions from the saved note.
+
+The frontend is the part of DAN that the user actually touches. It runs in the browser as a React app built with Vite. In development, the frontend is opened at http://127.0.0.1:5173. The frontend talks to the backend at http://127.0.0.1:8000.
+
+High Level Frontend Story
+
+DAN is designed around a simple student workflow:
+
+1. Capture messy information.
+2. Save it as a note.
+3. Ask the AI to make the note more useful.
+4. Review the AI output.
+5. Approve only the useful task suggestions.
+6. Ask DAN questions based on the notes that are currently saved.
+7. Use Clear Mind when the next demo or user should start fresh.
+
+The frontend should make that workflow feel obvious. A user should not need to understand FastAPI, SQLite, or Ollama to use the product. They should see clear navigation, create notes, run AI actions, and review suggestions.
+
+Important Frontend File
+
+The main frontend file is:
+
+frontend/DAN-react/src/App.jsx
+
+This file contains the main React state, API helper functions, page navigation, dashboard, notes editor, tasks screen, review screen, Ask DAN screen, capture screen, settings screen, and guided tutorial.
+
+The styling is mainly in:
+
+frontend/DAN-react/src/styles.css
+
+The app uses lucide-react icons for the interface. Icons help make buttons easier to scan during a live demo.
+
+Frontend Pages
+
+Home
+
+The Home page gives the user a quick overview of the current local workspace. It shows saved notes, open tasks, approved AI tasks, and pending review suggestions. It also gives quick actions such as New blank note, Use demo note, and Import text.
+
+The Home page is useful in a demo because it shows that DAN is not just a text box. It is a small local workspace where notes, tasks, and AI suggestions connect together.
+
+Notes
+
+The Notes page is the main workspace for writing and editing notes. The left side lists saved notes. The main editor lets the user change the note title and content. The user saves first, then runs AI actions so the generated suggestions attach to that note.
+
+The Notes page also contains the AI action panel. This panel loads available actions from the backend. The important point is that the frontend does not hard-code all AI behavior by itself. It asks the backend what AI actions are available, then displays them as selectable actions.
+
+AI actions shown in the frontend can include:
+
+- Summary
+- Bullets
+- Steps
+- Explain
+- Topics
+- Study
+- Tasks
+- Clean
+
+This is a strong demo moment. The presenter can write or import a messy note, select a few actions, and click Run selected. DAN then sends the note content to the backend and waits for generated output.
+
+Tasks
+
+The Tasks page displays tasks that the user has created manually or approved from AI suggestions. The important idea is that AI does not automatically control the user's task list. The user stays in charge.
+
+In the demo, the presenter should show that a suggested task must be approved before it appears in the actual task list.
+
+Review
+
+The Review page shows generated AI outputs and suggested tasks. This is where the human approval model becomes visible. DAN can suggest actions, but the user chooses whether those suggestions are good enough to become real tasks.
+
+This is one of the best presentation points because it shows product thinking. The app is not pretending the AI is always right. It gives the user a review step.
+
+Ask DAN
+
+The Ask DAN page lets the user ask questions about saved notes. The frontend sends the question to the backend, and the backend searches saved notes before answering.
+
+Important demo questions:
+
+- What is the purpose of DAN?
+- What does the frontend do?
+- What should I explain about the review screen?
+- What are the next steps from this note?
+- How does Clear Mind help during a demo?
+
+Capture
+
+The Capture page supports multiple ways to add context:
+
+- Record audio in the browser.
+- Paste transcript or lecture text.
+- Upload a readable file such as TXT, MD, CSV, JSON, HTML, XML, LOG, code, or DOCX.
+
+For a reliable professor demo, the safest capture method is file import using a TXT file like this one. Text import is also a good backup if file selection is slow.
+
+Settings
+
+The Settings page explains the system map: React UI, FastAPI backend, SQLite storage, and Ollama/Gemma or mock AI. It helps the presenter explain the architecture without opening code immediately.
+
+Frontend API Flow
+
+The frontend uses fetch requests to call the backend. The base URL is controlled by:
+
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8000';
+
+That means the app can use a configured backend URL, but defaults to the local FastAPI server.
+
+Common frontend-to-backend calls:
+
+- GET /api/notes loads saved notes.
+- POST /api/notes creates a note.
+- PUT /api/notes/{note_id} updates a note.
+- DELETE /api/notes/{note_id} deletes a note.
+- GET /api/tasks loads tasks.
+- POST /api/tasks creates a task.
+- GET /api/ai/actions loads available AI actions.
+- POST /api/ai/actions/run runs selected AI actions.
+- GET /api/ai/suggestions loads AI suggestions.
+- POST /api/ai/suggestions/{id}/approve approves a suggestion as a task.
+- POST /api/uploads/file imports a file as note content.
+- POST /api/uploads/audio uploads audio for transcription.
+- POST /api/system/clear-mind clears local demo data.
+
+The frontend is responsible for showing loading states and errors. If the backend is offline, the user should see that the core is disconnected or needs attention.
+
+Demo Walkthrough Using This File
+
+1. Start with the app open at http://127.0.0.1:5173.
+2. Click Clear Mind to begin from a clean local state.
+3. Go to Capture.
+4. Use File import and choose frontend_demo_note.txt.
+5. Import the file as a note.
+6. Go to Notes and select the imported note.
+7. Choose AI actions: Summary, Bullets, Study, and Tasks.
+8. Click Run selected.
+9. Go to Review and show generated outputs.
+10. Approve one useful task suggestion.
+11. Go to Tasks and show that approved suggestions become real tasks.
+12. Go to Ask DAN and ask: What does the frontend do?
+
+What The Presenter Should Say
+
+The frontend is not the brain by itself. It is the interface layer. It helps the user capture information and make decisions. The backend handles storage, validation, and AI processing. This split makes the project easier to explain because React is focused on user experience, while FastAPI is focused on data and application logic.
+
+The frontend also shows our product values. DAN is local-first, clear, and human controlled. The user can clear old context. The user can approve or dismiss AI suggestions. The user can ask questions based only on notes that were saved in the current local mind.
+
+Possible AI Tasks DAN Should Extract From This Note
+
+- Prepare the frontend demo using the Capture page.
+- Import frontend_demo_note.txt during the presentation.
+- Run Summary, Study, and Tasks actions on the imported note.
+- Show the Review page after AI actions finish.
+- Approve one AI task and verify it appears on the Tasks page.
+- Ask DAN what the frontend does.
+- Explain that the frontend calls the backend through REST API routes.
+- Mention that Clear Mind starts a clean demo state.
+
+Questions The Professor Might Ask
+
+What technology is used for the frontend?
+
+The frontend uses React with Vite. The main app code is in frontend/DAN-react/src/App.jsx.
+
+Where does the frontend store data?
+
+The frontend does not directly own the main data. It sends requests to the FastAPI backend, and the backend stores data in SQLite.
+
+How does the frontend know what AI actions exist?
+
+The frontend calls GET /api/ai/actions. The backend returns the available actions, and the frontend displays them.
+
+Why does the app have a Review page?
+
+The Review page keeps the user in control. AI can suggest tasks, but the user decides what becomes real work.
+
+What happens if the backend is offline?
+
+The frontend shows an issue state instead of pretending everything is fine. The app needs the backend for saved notes, tasks, uploads, and AI actions.
+
+What makes this a full-stack project?
+
+The frontend, backend, database, and AI service all work together. React handles interaction, FastAPI exposes routes, SQLite saves local data, and the AI service creates summaries, rewritten notes, study notes, and task suggestions.
+
+Demo Backup Plan
+
+If the live AI model is slow, use mock mode. The frontend workflow still works because the backend returns deterministic AI-style results. This lets the presentation demonstrate the full product flow even if Ollama is unavailable.
+
+If file import has a problem, paste this file content into the Text import area and create the note from pasted text.
+
+If the app has old notes from practice, click Clear Mind before presenting.
+
+Final Frontend Summary
+
+The frontend is the polished face of DAN. It turns the backend features into a workflow that a student can understand: capture notes, organize them, ask for AI help, review suggestions, approve tasks, and ask questions from local context. The strongest frontend demo is not just showing screens. It is showing how a messy text file becomes structured outputs and approved work.

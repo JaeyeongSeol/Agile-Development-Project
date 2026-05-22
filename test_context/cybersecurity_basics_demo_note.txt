@@ -1,0 +1,191 @@
+Cybersecurity Basics Demo Note
+Accounts, passwords, phishing, networks, backups, and incident response
+
+Purpose
+
+This file is a general cybersecurity study note that can be imported into DAN during a demo. It is written for a beginner audience, but it has enough detail for summaries, study notes, action extraction, and question answering.
+
+Cybersecurity is the practice of protecting computers, accounts, networks, and data from unauthorized access, misuse, damage, or loss. A good cybersecurity mindset is not only about advanced hacking. Most real security problems begin with ordinary things: weak passwords, reused passwords, phishing emails, missing updates, exposed files, unsafe downloads, and unclear recovery plans.
+
+Core Idea
+
+Security works best in layers. No single control is perfect. A strong password helps, but multi-factor authentication helps more. Antivirus can help, but updates and safe behavior still matter. Backups are important because even good defenses can fail. The goal is to reduce risk, catch problems early, and recover quickly.
+
+Important Principles
+
+1. Least privilege
+
+Give people and programs only the access they need. A normal user should not run as administrator all the time. A student project should not share one admin account across the whole team. If an account is compromised, least privilege limits the damage.
+
+2. Defense in depth
+
+Use multiple layers of protection. For example, a laptop might use a login password, disk encryption, automatic updates, browser protections, backups, and multi-factor authentication for important accounts.
+
+3. Keep systems updated
+
+Software updates often fix security vulnerabilities. Ignoring updates means known weaknesses stay open. This applies to operating systems, browsers, phone apps, development packages, routers, and server dependencies.
+
+4. Verify before trusting
+
+Attackers often pretend to be someone else. Before opening a link, sharing a code, approving a login, or downloading a file, pause and verify the request.
+
+5. Plan for recovery
+
+Security is not only prevention. A good plan includes backups, password reset steps, contact lists, and a way to restore work after a problem.
+
+Passwords And Authentication
+
+A password should be long, unique, and hard to guess. Reusing a password is risky because one leaked website can expose many other accounts. A password manager helps users create and store unique passwords.
+
+Bad password examples:
+
+- password123
+- school2026
+- qwerty
+- a pet name plus birthday
+- the same password reused on every website
+
+Better password habits:
+
+- Use a password manager.
+- Use a unique password for every important account.
+- Use a passphrase when memorization is needed.
+- Turn on multi-factor authentication.
+- Do not share passwords through chat or email.
+- Change passwords after a confirmed leak.
+
+Multi-factor authentication, or MFA, adds another proof of identity. It might use an authenticator app, a security key, or a one-time code. MFA does not make an account impossible to compromise, but it greatly improves protection.
+
+Phishing
+
+Phishing is when an attacker tricks a person into giving away information, clicking a dangerous link, downloading malware, or approving access. Phishing can happen through email, text messages, social media, fake login pages, voice calls, or direct messages.
+
+Common phishing signs:
+
+- Urgent language like act now or your account will close.
+- Unexpected attachments.
+- Links that do not match the real website.
+- Requests for passwords, codes, gift cards, or private files.
+- Strange spelling or formatting.
+- A sender address that looks close to a real company but is slightly wrong.
+- Pressure to bypass normal process.
+
+How to respond:
+
+- Do not click immediately.
+- Check the sender carefully.
+- Go to the official website manually.
+- Ask the person through a different trusted channel.
+- Report suspicious messages when possible.
+- Never send MFA codes to another person.
+
+Network Safety
+
+Networks connect devices together. A home Wi-Fi network, school network, public coffee shop network, and company network all have different risk levels.
+
+Public Wi-Fi is convenient, but it should not be trusted for sensitive work unless extra protections are used. A user should avoid logging into critical accounts on untrusted networks if possible. HTTPS helps protect web traffic, and a trusted VPN can add protection in some cases.
+
+Router safety:
+
+- Change default router passwords.
+- Use WPA2 or WPA3 Wi-Fi security.
+- Keep router firmware updated.
+- Use a guest network for visitors or smart devices.
+- Disable features that are not needed.
+
+Device Safety
+
+A secure device is easier to trust. The basics are simple:
+
+- Keep the operating system updated.
+- Use screen lock.
+- Enable disk encryption when available.
+- Install apps from trusted sources.
+- Remove apps and browser extensions that are not needed.
+- Be careful with USB drives from unknown sources.
+- Do not ignore security warnings.
+
+Backups
+
+Backups protect against ransomware, hardware failure, accidental deletion, and lost devices. A useful backup is one that can actually be restored.
+
+A common backup rule is 3-2-1:
+
+- Keep 3 copies of important data.
+- Use 2 different storage types.
+- Keep 1 copy offsite or separate from the main device.
+
+For a student, a practical backup plan might include:
+
+- Local project folder on the laptop.
+- GitHub repository for code.
+- Cloud backup for documents.
+- External drive backup before major deadlines.
+
+Incident Response
+
+An incident is a security problem that needs attention. Examples include a stolen laptop, suspicious login, malware warning, leaked password, lost USB drive, or ransomware message.
+
+Basic response steps:
+
+1. Stay calm and stop the damage.
+2. Disconnect from the network if malware is suspected.
+3. Change affected passwords from a clean device.
+4. Revoke active sessions where possible.
+5. Report the issue to the right person or support team.
+6. Restore from backup if needed.
+7. Document what happened and what was fixed.
+
+Cybersecurity For Student Projects
+
+Student teams often accidentally create risk by moving quickly. Common project mistakes include pushing secrets to GitHub, sharing admin passwords, using weak database credentials, forgetting to update dependencies, and leaving old test files in the repo.
+
+Better project habits:
+
+- Do not commit API keys or passwords.
+- Use environment variables for secrets.
+- Keep a clear README for setup.
+- Review pull requests before merging.
+- Run tests before the demo.
+- Do not depend on one person's laptop for everything.
+- Use demo data instead of real personal data.
+- Clean up old branches and stale workflow files.
+
+Demo Actions DAN Could Extract
+
+- Turn on multi-factor authentication for important accounts.
+- Review reused passwords and move them into a password manager.
+- Check that project secrets are not committed to GitHub.
+- Confirm the router uses WPA2 or WPA3.
+- Create a backup before the final presentation.
+- Write an incident response checklist for the team.
+- Verify suspicious links before clicking.
+- Update the operating system and browser.
+- Remove unused browser extensions.
+- Use demo data instead of real private data.
+
+Questions DAN Should Be Able To Answer
+
+What is cybersecurity?
+
+Cybersecurity is the practice of protecting devices, accounts, networks, and data from unauthorized access, misuse, damage, or loss.
+
+Why is password reuse dangerous?
+
+If one website leaks a reused password, attackers may try that same password on email, banking, school, and social media accounts.
+
+What is phishing?
+
+Phishing is a trick where an attacker pretends to be trusted so the victim clicks a link, gives away information, downloads malware, or approves access.
+
+Why are backups important?
+
+Backups help users recover from ransomware, hardware failure, accidental deletion, or lost devices.
+
+What is least privilege?
+
+Least privilege means giving users and programs only the access they need to do their job.
+
+Final Summary
+
+Cybersecurity is strongest when it becomes a set of normal habits. Use unique passwords, enable MFA, keep software updated, verify suspicious requests, back up important data, and have a response plan. For student projects, the most important habits are protecting secrets, using demo data, reviewing changes, and keeping the project easy to recover.

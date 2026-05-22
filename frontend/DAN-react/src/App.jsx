@@ -423,17 +423,23 @@ export default function App() {
   }
 
   async function uploadTextAsNote() {
+    const content = transcript.trim();
+    if (!content) {
+      setStatus('Paste text first');
+      return;
+    }
     await runAction('Importing text', async () => {
       const result = await api('/api/uploads/text', {
         method: 'POST',
         body: JSON.stringify({
           title: 'Imported transcript',
-          content: transcript || starterNote.content,
+          content,
           create_note: true,
         }),
       });
       await refresh();
       setActiveNoteId(result.note.id);
+      setTranscript('');
       setView('notes');
     });
   }
@@ -838,7 +844,7 @@ export default function App() {
                 onChange={(event) => setTranscript(event.target.value)}
                 placeholder="Paste transcript, lecture notes, meeting notes, or a rough brain dump..."
               />
-              <button className="primary" onClick={uploadTextAsNote}>
+              <button className="primary" onClick={uploadTextAsNote} disabled={busy}>
                 <Plus size={18} />
                 Create note
               </button>
@@ -997,6 +1003,7 @@ function StatusPill({ busy, status }) {
   const hasIssue = issuePattern.test(status || '');
   const hasNetworkIssue = networkIssuePattern.test(status || '');
   const hasAiIssue = /ai|ollama|gemma|model/i.test(status || '') && hasIssue;
+  const neutralStatus = status && !['Ready', 'Done'].includes(status) ? status : 'Core working';
   const label = hasNetworkIssue
     ? 'Backend disconnected'
     : hasAiIssue
@@ -1004,8 +1011,8 @@ function StatusPill({ busy, status }) {
       : hasIssue
         ? 'Core needs attention'
         : busy
-          ? 'Core running'
-          : 'Core working';
+          ? status || 'Core running'
+          : neutralStatus;
 
   return (
     <div className={hasIssue ? 'status-pill has-issue' : busy ? 'status-pill is-busy' : 'status-pill'} title={status}>
